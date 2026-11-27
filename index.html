@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -10,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+
 <style>
   :root {
     --purple-primary: #A333B3;
@@ -54,8 +56,14 @@
   }
 
   @keyframes appear {
-    from { opacity: 0; transform: translateY(16px) scale(0.98); }
-    to { opacity: 1; transform: translateY(0) scale(1); }
+    from {
+      opacity: 0;
+      transform: translateY(16px) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -86,17 +94,21 @@
     border-radius: 999px;
     padding: 16px 42px;
     cursor: pointer;
-    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    transition: transform 0.2s ease,
+                box-shadow 0.2s ease,
+                background-color 0.2s ease;
   }
 
   #btn-oui {
     background: #f17f9e;
     color: #FFFFFF;
   }
-  #btn-oui:hover {
+
+  #btn-oui:hover:not(:disabled) {
     background: #ec678a;
     transform: scale(1.06);
   }
+
   #btn-oui:focus-visible {
     outline: 3px solid #FFA4BD;
     outline-offset: 3px;
@@ -107,12 +119,159 @@
     color: #FFA4BD;
     will-change: transform;
   }
+
   #btn-non.fleeing {
     position: fixed;
     top: 0;
     left: 0;
     margin: 0;
   }
+
+  .choices button:disabled {
+    cursor: not-allowed;
+    opacity: 0.72;
+    transform: none;
+  }
+
+  /* Bouton des conditions */
+
+  .terms-trigger {
+    display: block;
+    margin: -16px auto 28px;
+    padding: 12px 25px;
+    background: rgba(255, 255, 255, 0.88);
+    color: #e87596;
+    font-size: 17px;
+    box-shadow: 0 4px 14px rgba(119, 54, 82, 0.10);
+  }
+
+  .terms-trigger:hover {
+    background: #FFFFFF;
+    transform: translateY(-2px);
+    box-shadow: 0 7px 18px rgba(119, 54, 82, 0.15);
+  }
+
+  /* Fenêtre des conditions */
+
+  .terms-screen {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    overflow-y: auto;
+    padding: 42px 22px;
+    background: rgba(255, 164, 189, 0.96);
+    background-image: url('background.png');
+    background-size: cover;
+    background-position: center;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .terms-screen.visible {
+    display: flex;
+    animation: appear 0.45s ease both;
+  }
+
+  .terms-card {
+    width: min(100%, 760px);
+    max-height: calc(100vh - 84px);
+    overflow-y: auto;
+    padding: clamp(24px, 5vw, 48px);
+    border: 2px solid rgba(255, 255, 255, 0.75);
+    border-radius: 28px;
+    background: rgba(255, 248, 250, 0.94);
+    box-shadow: 0 16px 45px rgba(119, 54, 82, 0.16);
+    text-align: left;
+    scrollbar-width: none;
+  }
+
+  .terms-card::-webkit-scrollbar {
+    display: none;
+  }
+
+  .terms-heading {
+    text-align: center;
+    margin-bottom: 12px;
+    font-size: clamp(30px, 5vw, 42px);
+  }
+
+  .terms-intro {
+    margin: 0 auto 28px;
+    max-width: 570px;
+    color: var(--text-soft);
+    text-align: center;
+    font-size: 17px;
+    line-height: 1.55;
+  }
+
+  .term {
+    display: grid;
+    grid-template-columns: 54px 1fr;
+    gap: 16px;
+    align-items: start;
+    padding: 17px 0;
+    border-top: 1px solid rgba(241, 127, 158, 0.25);
+  }
+
+  .term-number {
+    display: flex;
+    width: 46px;
+    height: 46px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 15px;
+    background: #ffe1e9;
+    color: #e87596;
+    font-size: 18px;
+    font-weight: 700;
+  }
+
+  .term h2 {
+    margin: 1px 0 5px;
+    color: var(--text);
+    font-size: 20px;
+    font-weight: 700;
+  }
+
+  .term p {
+    margin: 0;
+    color: var(--text-soft);
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  .terms-note {
+    margin: 18px 0 26px;
+    padding: 15px 18px;
+    border-radius: 16px;
+    background: #fff0f4;
+    color: var(--text-soft);
+    font-size: 15px;
+    line-height: 1.5;
+    text-align: center;
+  }
+
+  .terms-accept {
+    display: block;
+    margin: 0 auto;
+    padding: 15px 34px;
+    background: #f17f9e;
+    color: #FFFFFF;
+    box-shadow: 0 5px 15px rgba(241, 127, 158, 0.25);
+  }
+
+  .terms-accept:hover {
+    background: #ec678a;
+    transform: scale(1.04);
+  }
+
+  .terms-accept:focus-visible {
+    outline: 3px solid #FFA4BD;
+    outline-offset: 4px;
+  }
+
+  /* Écran final */
 
   .reveal {
     display: none;
@@ -121,7 +280,9 @@
     width: 100%;
     max-width: 480px;
   }
+
   .reveal h1 { margin-bottom: 12px; }
+
   .reveal p {
     color: var(--text);
     font-size: 20px;
@@ -147,6 +308,7 @@
     box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
     transition: transform 0.2s ease, background-color 0.2s ease;
   }
+
   .back-button:hover {
     transform: scale(1.05);
     background: #FFF0F3;
@@ -168,6 +330,8 @@
     backdrop-filter: blur(4px);
     transition: opacity 0.4s ease;
   }
+
+  /* GIF */
 
   .gif-container {
     width: 220px;
@@ -205,14 +369,14 @@
       opacity: 0;
       transform: translateY(120vh);
     }
-    30% {
-      opacity: 1;
-    }
+    30% { opacity: 1; }
     100% {
       opacity: 1;
       transform: translateY(0);
     }
   }
+
+  /* Bloc mobile */
 
   .mobile-block {
     display: none;
@@ -228,6 +392,7 @@
     text-align: center;
     padding: 32px;
   }
+
   .mobile-block p {
     max-width: 320px;
     font-size: 20px;
@@ -243,40 +408,173 @@
     .stage { display: none; }
     .mobile-block { display: flex; }
     .back-button { display: none !important; }
+    .terms-trigger { display: none !important; }
+  }
+
+  @media (max-width: 520px) {
+    .terms-screen { padding: 16px 12px; }
+
+    .terms-card {
+      max-height: calc(100vh - 32px);
+      padding: 24px 18px;
+      border-radius: 22px;
+      scrollbar-width: none;
+    }
+
+    .term {
+      grid-template-columns: 42px 1fr;
+      gap: 12px;
+    }
+
+    .term-number {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+    }
+
+    .term h2 { font-size: 18px; }
+    .term p { font-size: 15px; }
   }
 </style>
 </head>
+
 <body>
 
   <button class="back-button" id="btn-retour">Retour</button>
-  
-  <div class="toast-message" id="toast">Aucun retour en arrière possible, notre avenir est devant nous !</div>
+
+  <div class="toast-message" id="toast">
+    Aucun retour en arrière possible, notre avenir est devant nous !
+  </div>
+
+  <!-- QUESTION PRINCIPALE -->
 
   <div class="stage" id="stage">
+
     <div class="card" id="question-card">
+
       <h1>Veux-tu sortir avec moi ?</h1>
+
+      <button class="terms-trigger" id="btn-conditions" type="button">
+        Voir les conditions d'utilisation
+      </button>
+
       <div class="choices">
-        <button id="btn-oui">Oui</button>
-        <button id="btn-non" tabindex="-1">Non</button>
+        <button id="btn-oui" type="button" disabled>Oui</button>
+        <button id="btn-non" type="button" tabindex="-1" disabled>Non</button>
       </div>
+
     </div>
 
+    <!-- ÉCRAN FINAL -->
+
     <div class="card reveal" id="reveal-card">
+
       <h1>Youpi !</h1>
       <p>J'ai hâte d'être avec toi !</p>
 
       <div class="gif-container">
         <div class="gif-crop">
-          <div class="tenor-gif-embed" data-postid="5040547635896523625" data-share-method="host" data-aspect-ratio="1.02049" data-width="100%">
-            <a href="https://tenor.com/view/elgatitolover-elgatito-kitty-kitten-cat-gif-5040547635896523625">Elgatitolover Kitty Sticker</a>
+          <div class="tenor-gif-embed"
+               data-postid="5040547635896523625"
+               data-share-method="host"
+               data-aspect-ratio="1.02049"
+               data-width="100%">
+
+            <a href="https://tenor.com/view/elgatitolover-elgatito-kitty-kitten-cat-gif-5040547635896523625">
+              Elgatitolover Kitty Sticker
+            </a>
+
           </div>
         </div>
       </div>
+
     </div>
+
   </div>
 
+  <!-- CONDITIONS D'UTILISATION -->
+
+  <section class="terms-screen"
+           id="terms-screen"
+           aria-labelledby="terms-heading"
+           aria-hidden="true">
+
+    <div class="terms-card">
+
+      <h1 class="terms-heading" id="terms-heading">
+        Conditions d'utilisation
+      </h1>
+
+      <p class="terms-intro">
+        Afin d'assurer le bon fonctionnement de cette jolie aventure à deux,
+        les parties déclarent avoir établi ensemble les conditions suivantes.
+      </p>
+
+      <article class="term">
+        <div class="term-number">01</div>
+        <div>
+          <h2>Identification sur Discord</h2>
+          <p>
+            Chaque partie s'engage à renommer l'autre avec son prénom,
+            accompagné d'un cœur rouge.
+          </p>
+        </div>
+      </article>
+
+      <article class="term">
+        <div class="term-number">02</div>
+        <div>
+          <h2>Biographie Discord</h2>
+          <p>
+            Le prénom de l'autre devra apparaître dans la biographie Discord,
+            accompagné lui aussi d'un cœur rouge.
+          </p>
+        </div>
+      </article>
+
+      <article class="term">
+        <div class="term-number">03</div>
+        <div>
+          <h2>Photo de profil partagée</h2>
+          <p>
+            Les deux parties choisiront ensemble une photo de profil commune,
+            représentative de leur duo.
+          </p>
+        </div>
+      </article>
+
+      <article class="term">
+        <div class="term-number">04</div>
+        <div>
+          <h2>Petits moments à distance</h2>
+          <p>
+            Les deux parties feront en sorte de se voir régulièrement,
+            en caméra ou en photo, selon leurs envies et leurs disponibilités.
+          </p>
+        </div>
+      </article>
+
+      <div class="terms-note">
+        <strong>Clause d'évolution :</strong>
+        cette liste n'est pas définitive.
+        Toute nouvelle condition pourra être ajoutée, modifiée ou retirée
+        dès lors que les deux parties en auront discuté et seront d'accord.
+      </div>
+
+      <button class="terms-accept" id="btn-accepter" type="button">
+        Accepter les conditions
+      </button>
+
+    </div>
+
+  </section>
+
+  <!-- MESSAGE MOBILE -->
+
   <div class="mobile-block">
-    <p>Tu dois te connecter depuis un ordinateur pour pouvoir répondre.</p>
+    <p>
+      Tu dois te connecter depuis un ordinateur pour pouvoir répondre.
+    </p>
   </div>
 
   <script type="text/javascript" async src="https://tenor.com/embed.js"></script>
@@ -285,15 +583,25 @@
     const btnNon = document.getElementById('btn-non');
     const btnOui = document.getElementById('btn-oui');
     const btnRetour = document.getElementById('btn-retour');
+
+    const btnConditions = document.getElementById('btn-conditions');
+    const btnAccepter = document.getElementById('btn-accepter');
+
+    const termsScreen = document.getElementById('terms-screen');
     const questionCard = document.getElementById('question-card');
     const revealCard = document.getElementById('reveal-card');
     const toast = document.getElementById('toast');
 
     const FADE_RADIUS = 220;
     const INVISIBLE_RADIUS = 50;
+
     let toastTimeout;
 
+    // Gestion de l'opacité du bouton Non
+
     function updateNonOpacity(mouseX, mouseY) {
+      if (btnNon.disabled) return;
+
       const rect = btnNon.getBoundingClientRect();
 
       const centerX = rect.left + rect.width / 2;
@@ -316,30 +624,66 @@
       btnNon.style.opacity = opacity.toFixed(3);
     }
 
+    // Ouverture des conditions
+
+    btnConditions.addEventListener('click', () => {
+      termsScreen.classList.add('visible');
+      termsScreen.setAttribute('aria-hidden', 'false');
+    });
+
+    // Acceptation des conditions
+
+    btnAccepter.addEventListener('click', () => {
+
+      termsScreen.classList.remove('visible');
+      termsScreen.setAttribute('aria-hidden', 'true');
+
+      // Déblocage des deux boutons
+
+      btnOui.disabled = false;
+      btnNon.disabled = false;
+
+    });
+
+    // Réponse Oui
+
     btnOui.addEventListener('click', () => {
+
+      if (btnOui.disabled) return;
+
       questionCard.style.display = 'none';
       revealCard.style.display = 'block';
+
       btnRetour.style.display = 'block';
 
       if (window.tenor) {
         window.tenor.embed();
       }
+
     });
 
+    // Bouton Retour
+
     btnRetour.addEventListener('click', () => {
+
       clearTimeout(toastTimeout);
+
       toast.style.display = 'block';
       toast.style.opacity = '1';
 
       toastTimeout = setTimeout(() => {
+
         toast.style.opacity = '0';
+
         setTimeout(() => {
           toast.style.display = 'none';
         }, 400);
+
       }, 3000);
+
     });
 
-    btnNon.style.pointerEvents = 'none';
+    // Surveillance de la souris
 
     window.addEventListener('mousemove', (event) => {
       updateNonOpacity(event.clientX, event.clientY);
@@ -348,6 +692,7 @@
     window.addEventListener('mouseleave', () => {
       btnNon.style.opacity = '1';
     });
+
   </script>
 
 </body>
